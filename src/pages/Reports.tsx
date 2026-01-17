@@ -1,28 +1,19 @@
 // pages/Reports.tsx
 import DataForm from "../components/DataForm";
 import { useAuth } from "react-oidc-context";
+import { createReport } from "../api/reports.api";
 
 export default function Reports() {
   const auth = useAuth();
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleSubmit = async (data: any) => {
-    console.log("Submit dataaaa is ", data);
-    // Call your API Gateway here
     try {
-      const res = await fetch("https://your-api-gateway-endpoint", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${auth.user?.id_token}`,
-        },
-        body: JSON.stringify(data),
-      });
-      if (res.ok) alert("Data submitted successfully!");
-      else alert("Submission failed");
+      await createReport(data, auth.user?.id_token);
+      alert("Report submitted successfully!");
     } catch (err) {
       console.error(err);
-      alert("Submission error, check console");
+      alert("Failed to submit report");
     }
   };
 
