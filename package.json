@@ -10,6 +10,7 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@aws-sdk/credential-providers": "^3.971.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-oidc-context": "^3.3.0",
