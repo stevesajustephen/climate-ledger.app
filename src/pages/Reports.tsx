@@ -1,25 +1,39 @@
+// pages/Reports.tsx
+import DataForm from "../components/DataForm";
 import { useAuth } from "react-oidc-context";
-import { useAWSCredentials } from "../hooks/useAWSCredentials";
-import { FileUpload } from "../components/FileUpload";
 
 export default function Reports() {
   const auth = useAuth();
-  const credentials = useAWSCredentials(auth.user?.id_token);
+
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleSubmit = async (data: any) => {
+    console.log("Submit dataaaa is ", data);
+    // Call your API Gateway here
+    try {
+      const res = await fetch("https://your-api-gateway-endpoint", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${auth.user?.id_token}`,
+        },
+        body: JSON.stringify(data),
+      });
+      if (res.ok) alert("Data submitted successfully!");
+      else alert("Submission failed");
+    } catch (err) {
+      console.error(err);
+      alert("Submission error, check console");
+    }
+  };
+
+  if (!auth.isAuthenticated) {
+    return <h2>Please log in to view reports</h2>;
+  }
 
   return (
-    <div className="container py-5">
-      <div className="p-4 bg-light rounded-3">
-        <h2>Reports / Upload</h2>
-        {auth.isAuthenticated ? (
-          credentials ? (
-            <FileUpload credentials={credentials} />
-          ) : (
-            <p>Initializing secure AWS session...</p>
-          )
-        ) : (
-          <p>Please sign in to upload reports.</p>
-        )}
-      </div>
+    <div>
+      <h2>Reports</h2>
+      <DataForm onSubmit={handleSubmit} />
     </div>
   );
 }

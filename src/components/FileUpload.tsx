@@ -1,59 +1,65 @@
-import React, { useState } from "react";
+// components/FileUpload.tsx
+import { useState } from "react";
 import { S3Client, PutObjectCommand } from "@aws-sdk/client-s3";
+import { useAWSCredentials } from "../hooks/useAWSCredentials";
+import { useAuth } from "react-oidc-context";
 import { AWS_CONFIG } from "../config/constants";
-import type { AWSCredentials } from "../types/aws";
 
-interface Props {
-  credentials: AWSCredentials;
-}
+type FileUploadProps = {
+  folder?: string;
+  onUploadComplete?: (s3Url: string) => void; // new callback
+};
 
-export const FileUpload: React.FC<Props> = ({ credentials }) => {
+export default function FileUpload({ onUploadComplete }: FileUploadProps) {
+  const auth = useAuth();
+  const credentials = useAWSCredentials(auth.user?.id_token);
   const [file, setFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
 
+  const s3Client = credentials
+    ? new S3Client({ region: AWS_CONFIG.REGION, credentials })
+    : null;
+
+  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    if (e.target.files) setFile(e.target.files[0]);
+  };
+
   const handleUpload = async () => {
-    if (!file) return;
+    if (!file || !s3Client) return;
+
     setUploading(true);
-    console.log(file);
-
     try {
-      const s3 = new S3Client({ region: AWS_CONFIG.REGION, credentials });
-
+      const key = `evidence/${Date.now()}-${file.name}`;
       const arrayBuffer = await file.arrayBuffer();
       const command = new PutObjectCommand({
         Bucket: AWS_CONFIG.BUCKET_NAME,
-        Key: `evidence/${Date.now()}-${file.name}`,
+        Key: key,
         Body: new Uint8Array(arrayBuffer),
         ContentType: file.type,
       });
-      console.log(command, "bucket isss ", AWS_CONFIG.BUCKET_NAME);
 
-      await s3.send(command);
+      await s3Client.send(command);
 
-      alert("Success! Evidence uploaded.");
+      const s3Url = `https://${AWS_CONFIG.BUCKET_NAME}.s3.${AWS_CONFIG.REGION}.amazonaws.com/${key}`;
+      alert("File uploaded successfully!");
+
+      if (onUploadComplete) onUploadComplete(s3Url);
+
+      setFile(null);
     } catch (err) {
-      console.error("S3 Error:", err);
-      alert("Upload failed.");
+      console.error("Upload failed:", err);
+      alert("Upload failed, check console.");
     } finally {
       setUploading(false);
     }
   };
 
   return (
-    <div className="p-6 bg-white rounded-lg shadow-md">
-      <h2 className="text-xl font-bold mb-4">Upload Supply Chain Evidence</h2>
-      <input
-        type="file"
-        onChange={(e) => setFile(e.target.files?.[0] || null)}
-        className="mb-4 block w-full"
-      />
-      <button
-        onClick={handleUpload}
-        disabled={uploading || !file}
-        className="bg-green-600 text-white px-4 py-2 rounded disabled:bg-gray-400"
-      >
-        {uploading ? "Uploading..." : "Submit to Ledger"}
+    <div>
+      <input type="file" onChange={handleFileChange} />
+      <button onClick={handleUpload} disabled={!file || !s3Client || uploading}>
+        {uploading ? "Uploading..." : "Upload"}
       </button>
     </div>
   );
-};
+}
