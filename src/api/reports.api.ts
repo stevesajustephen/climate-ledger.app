@@ -29,3 +29,22 @@ export async function createReport(payload: ReportPayload, idToken = "") {
 
   return response.json();
 }
+
+export async function getBatches(idToken: string) {
+  const res = await fetch(
+    `${AWS_CONFIG.API_BASE_URL}/${AWS_CONFIG.STAGE}/climate-ledger`,
+    {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+        authorization: idToken,
+      },
+    },
+  );
+
+  if (!res.ok) {
+    throw new Error("Failed to fetch batches");
+  }
+
+  return res.json();
+}
