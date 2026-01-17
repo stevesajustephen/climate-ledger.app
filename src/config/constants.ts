@@ -1,4 +1,13 @@
-export const AWS_CONFIG = {
+export interface AwsConfig {
+  REGION: string;
+  USER_POOL_ID: string;
+  CLIENT_ID: string;
+  IDENTITY_POOL_ID: string;
+  COGNITO_DOMAIN: string;
+  REDIRECT_URI: string;
+  BUCKET_NAME: string;
+}
+export const AWS_CONFIG: AwsConfig = {
   REGION: "eu-north-1",
   USER_POOL_ID: "eu-north-1_gvANccqnL",
   CLIENT_ID: "3q8ppl3tv93gkp4iuqi74sl7o0",

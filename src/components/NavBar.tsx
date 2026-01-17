@@ -17,8 +17,8 @@ export default function NavBar({
     <div className="navbar">
       <NavLink to="/">Home</NavLink>
       <NavLink to="/profile">Profile</NavLink>
-      <NavLink to="/spaces">Spaces</NavLink>
-      <NavLink to="/createSpace">Create Space</NavLink>
+      <NavLink to="/emissions">Emissions</NavLink>
+      <NavLink to="/report">Report</NavLink>
 
       {isAuthenticated ? (
         <button onClick={onLogout} style={{ float: "right" }}>

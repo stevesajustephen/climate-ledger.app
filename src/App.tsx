@@ -39,8 +39,8 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/profile" element={<div>Profile page</div>} />
-          <Route path="/createSpace" element={<div>Create space page</div>} />
-          <Route path="/spaces" element={<div>Spaces page</div>} />
+          <Route path="/emissions" element={<div>see emissions</div>} />
+          <Route path="/report" element={<div>create report here</div>} />
         </Route>
       </Routes>
     </div>
