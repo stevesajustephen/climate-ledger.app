@@ -1,12 +1,14 @@
 import "./App.css";
-import { Outlet, createBrowserRouter, RouterProvider } from "react-router-dom";
+import { Routes, Route, Outlet } from "react-router-dom";
 import { useAuth } from "react-oidc-context";
 import NavBar from "./components/NavBar";
 import { AWS_CONFIG } from "./config/constants";
 import Home from "./pages/Home";
+import Reports from "./pages/Reports";
 
 function Layout() {
   const auth = useAuth();
+  console.log(auth.user);
 
   const handleLogin = () => {
     auth.signinRedirect();
@@ -24,6 +26,7 @@ function Layout() {
       <NavBar
         isAuthenticated={auth.isAuthenticated}
         userName={auth.user?.profile?.email}
+        partnerName={auth.user?.profile["cognito:groups"] as string}
         onLogin={handleLogin}
         onLogout={handleLogout}
       />
@@ -32,22 +35,17 @@ function Layout() {
   );
 }
 
-const router = createBrowserRouter([
-  {
-    element: <Layout />,
-    children: [
-      { path: "/", element: <Home /> },
-      { path: "/profile", element: <div>Profile page</div> },
-      { path: "/createSpace", element: <div>Create space page</div> },
-      { path: "/spaces", element: <div>Spaces page</div> },
-    ],
-  },
-]);
-
 export default function App() {
   return (
     <div className="wrapper">
-      <RouterProvider router={router} />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/profile" element={<div>Profile page</div>} />
+          <Route path="/emissions" element={<div>see emissions</div>} />
+          <Route path="/report" element={<Reports />} />
+        </Route>
+      </Routes>
     </div>
   );
 }
