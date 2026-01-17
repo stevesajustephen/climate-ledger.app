@@ -4,9 +4,11 @@ import { useAuth } from "react-oidc-context";
 import NavBar from "./components/NavBar";
 import { AWS_CONFIG } from "./config/constants";
 import Home from "./pages/Home";
+import Reports from "./pages/Reports";
 
 function Layout() {
   const auth = useAuth();
+  console.log(auth.user);
 
   const handleLogin = () => {
     auth.signinRedirect();
@@ -24,6 +26,7 @@ function Layout() {
       <NavBar
         isAuthenticated={auth.isAuthenticated}
         userName={auth.user?.profile?.email}
+        partnerName={auth.user?.profile["cognito:groups"] as string}
         onLogin={handleLogin}
         onLogout={handleLogout}
       />
@@ -40,7 +43,7 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/profile" element={<div>Profile page</div>} />
           <Route path="/emissions" element={<div>see emissions</div>} />
-          <Route path="/report" element={<div>create report here</div>} />
+          <Route path="/report" element={<Reports />} />
         </Route>
       </Routes>
     </div>
