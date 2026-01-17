@@ -9,8 +9,12 @@ const cognitoAuthConfig = {
     "https://cognito-idp.eu-north-1.amazonaws.com/eu-north-1_gvANccqnL",
   client_id: "3q8ppl3tv93gkp4iuqi74sl7o0",
   redirect_uri: "http://localhost:5173/",
+  post_logout_redirect_uri: "http://localhost:5173/",
   response_type: "code",
   scope: "email openid profile",
+
+  automaticSilentRenew: false,
+  loadUserInfo: false,
 };
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
