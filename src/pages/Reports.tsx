@@ -2,6 +2,7 @@
 import DataForm from "../components/DataForm";
 import { useAuth } from "react-oidc-context";
 import { createReport } from "../api/reports.api";
+import BatchList from "../components/BatchList";
 
 export default function Reports() {
   const auth = useAuth();
@@ -23,8 +24,15 @@ export default function Reports() {
 
   return (
     <div>
-      <h2>Reports</h2>
-      <DataForm onSubmit={handleSubmit} />
+      <div>
+        <h2>Add Reports Form</h2>
+        <DataForm onSubmit={handleSubmit} />
+      </div>
+
+      <div>
+        <h2>Batch Details</h2>
+        <BatchList idToken={auth.user?.id_token} />
+      </div>
     </div>
   );
 }
