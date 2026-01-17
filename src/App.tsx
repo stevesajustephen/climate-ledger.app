@@ -1,5 +1,5 @@
 import "./App.css";
-import { Outlet, createBrowserRouter, RouterProvider } from "react-router-dom";
+import { Routes, Route, Outlet } from "react-router-dom";
 import { useAuth } from "react-oidc-context";
 import NavBar from "./components/NavBar";
 import { AWS_CONFIG } from "./config/constants";
@@ -32,22 +32,17 @@ function Layout() {
   );
 }
 
-const router = createBrowserRouter([
-  {
-    element: <Layout />,
-    children: [
-      { path: "/", element: <Home /> },
-      { path: "/profile", element: <div>Profile page</div> },
-      { path: "/createSpace", element: <div>Create space page</div> },
-      { path: "/spaces", element: <div>Spaces page</div> },
-    ],
-  },
-]);
-
 export default function App() {
   return (
     <div className="wrapper">
-      <RouterProvider router={router} />
+      <Routes>
+        <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
+          <Route path="/profile" element={<div>Profile page</div>} />
+          <Route path="/createSpace" element={<div>Create space page</div>} />
+          <Route path="/spaces" element={<div>Spaces page</div>} />
+        </Route>
+      </Routes>
     </div>
   );
 }
