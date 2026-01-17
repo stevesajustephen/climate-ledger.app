@@ -6,9 +6,15 @@ type Props = {
   idToken?: string;
   refreshKey?: number;
   onAddBatch?: () => void;
+  handleSummary: (total: number) => void;
 };
 
-export default function BatchList({ idToken, refreshKey, onAddBatch }: Props) {
+export default function BatchList({
+  idToken,
+  refreshKey,
+  onAddBatch,
+  handleSummary,
+}: Props) {
   const [batches, setBatches] = useState<Batch[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -20,6 +26,10 @@ export default function BatchList({ idToken, refreshKey, onAddBatch }: Props) {
       try {
         const data = await getBatches(idToken);
         setBatches(data);
+        const totalEmissions = data.reduce((total: number, record: Batch) => {
+          return total + record.total_carbon_kg;
+        }, 0);
+        handleSummary(totalEmissions);
       } catch (err) {
         console.log(err);
         setError("Failed to load batches");
@@ -33,7 +43,6 @@ export default function BatchList({ idToken, refreshKey, onAddBatch }: Props) {
 
   if (loading) return <p>Loading batches...</p>;
   if (error) return <p>{error}</p>;
-  if (!batches.length) return <p>No batches found</p>;
 
   return (
     <div className="batch-table-wrapper">

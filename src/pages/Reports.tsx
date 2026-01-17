@@ -5,16 +5,21 @@ import BatchList from "../components/BatchList";
 import DataForm from "../components/DataForm";
 import { createReport } from "../api/reports.api";
 import Modal from "../components/Modals";
+import EmissionSummary from "../components/EmissionSummary";
 
 export default function Reports() {
   const auth = useAuth();
   const [showForm, setShowForm] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [totalEmission, setTotalEmission] = useState(0);
 
   if (!auth.isAuthenticated) {
     return <h2>Please log in to view reports</h2>;
   }
 
+  const handleSummary = (totalEmission = 0) => {
+    setTotalEmission(totalEmission);
+  };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const handleSubmit = async (data: any) => {
     if (!auth.user?.id_token) return;
@@ -40,11 +45,16 @@ export default function Reports() {
           />
         </Modal>
       )}
-
+      <EmissionSummary
+        totalEmission={totalEmission}
+        totalProduced={5}
+        totalAssigned={5}
+      />
       <BatchList
         idToken={auth.user?.id_token}
         refreshKey={refreshKey}
         onAddBatch={() => setShowForm(true)}
+        handleSummary={handleSummary}
       />
     </div>
   );

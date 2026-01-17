@@ -87,7 +87,6 @@ export default function DataForm({ onSubmit, onCancel }: DataFormProps) {
             border: "1px solid #ccc",
           }}
         />
-
         <input
           type="number"
           placeholder="Total kWh"
