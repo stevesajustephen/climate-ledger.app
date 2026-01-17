@@ -12,5 +12,5 @@ export default function Home() {
     return <h2>Please log in</h2>;
   }
 
-  return <h2>Home {auth.user?.profile.email}</h2>;
+  return <div>Home {auth.user?.profile.email}</div>;
 }

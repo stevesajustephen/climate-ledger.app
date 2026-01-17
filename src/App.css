@@ -38,3 +38,14 @@
 .read-the-docs {
   color: #d03d3d;
 }
+
+.wrapper {
+  margin: auto;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #1e9420; /* default color */
+  background-image: url('/bg-climate-ledger.avif'); 
+  background-size: cover;
+  background-position: center;  
+  
+}

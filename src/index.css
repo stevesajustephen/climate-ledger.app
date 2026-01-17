@@ -15,10 +15,7 @@
   -webkit-text-size-adjust: 100%;
 }
 
-.wrapper {
-  margin: auto;
-  width: 100%;
-}
+
 
 a {
   font-weight: 500;
@@ -73,7 +70,7 @@ button:focus-visible {
 /* Add a black background color to the top navigation */
 .navbar {
   overflow: hidden;
-  background-color: #564949de;
+  background-color: #c0dec8f4;
 }
 
 /* Style the links inside the navigation bar */
