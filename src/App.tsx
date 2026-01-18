@@ -1,18 +1,18 @@
 import "./App.css";
-import { Routes, Route, Outlet } from "react-router-dom";
+import { Routes, Route, Outlet, Navigate } from "react-router-dom";
 import { useAuth } from "react-oidc-context";
+import { useUserInfo } from "./hooks/useUserInfo";
 import NavBar from "./components/NavBar";
 import { AWS_CONFIG } from "./config/constants";
 import Home from "./pages/Home";
 import Reports from "./pages/Reports";
+import Orders from "./pages/Orders";
 
 function Layout() {
   const auth = useAuth();
-  console.log(auth.user);
+  const { role, orgId } = useUserInfo();
 
-  const handleLogin = () => {
-    auth.signinRedirect();
-  };
+  const handleLogin = () => auth.signinRedirect();
 
   const handleLogout = () => {
     auth.removeUser();
@@ -24,26 +24,57 @@ function Layout() {
   return (
     <>
       <NavBar
+        role={role}
         isAuthenticated={auth.isAuthenticated}
         userName={auth.user?.profile?.email}
-        partnerName={auth.user?.profile["cognito:groups"] as string}
+        partnerName={orgId ? `${orgId} (${role})` : "Guest"}
         onLogin={handleLogin}
         onLogout={handleLogout}
       />
-      <Outlet />
+      {/* Passing role and orgId down to all child pages via context */}
+      <Outlet context={{ role, orgId }} />
     </>
   );
 }
 
 export default function App() {
+  const auth = useAuth();
+  const { role } = useUserInfo();
+
+  if (auth.isLoading) {
+    return <div className="loading-screen">Loading Climate Ledger...</div>;
+  }
+
   return (
     <div className="wrapper">
       <Routes>
         <Route element={<Layout />}>
+          {/* Public / Common Routes */}
           <Route path="/" element={<Home />} />
           <Route path="/profile" element={<div>Profile page</div>} />
-          <Route path="/emissions" element={<div>see emissions</div>} />
-          <Route path="/report" element={<Reports />} />
+          <Route path="/emissions" element={<div>Emissions Page</div>} />
+
+          {/* RETAILER ONLY: The Order List and Final Emission verification */}
+          <Route
+            path="/orders"
+            element={
+              role === "retailer" ? <Orders /> : <Navigate to="/" replace />
+            }
+          />
+
+          {/* PARTNER ONLY: Managing production and allocating to retailers */}
+          <Route
+            path="/report"
+            element={
+              role === "partner" ? <Reports /> : <Navigate to="/" replace />
+            }
+          />
+
+          {/* Fallback for unauthorized access or broken links */}
+          <Route
+            path="/unauthorized"
+            element={<div>You do not have permission to view this page.</div>}
+          />
         </Route>
       </Routes>
     </div>
