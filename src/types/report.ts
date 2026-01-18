@@ -9,3 +9,20 @@ export type Batch = {
   evidence_s3_url?: string;
   created_at: string;
 };
+
+export type ReportPayload = {
+  batchId: string;
+  factoryId: string;
+  totalKwh: number;
+  totalUnits: number;
+  gridFactor: number;
+  evidenceS3Url: string;
+};
+
+export type AllocOrderPayload = {
+  orderId: string;
+  retailerId: string;
+  orderQuantity: number;
+  unitWeight: number;
+  destination: string;
+};

@@ -6,6 +6,7 @@ type Props = {
   idToken?: string;
   refreshKey?: number;
   onAddBatch?: () => void;
+  onAddAllocate: (batchId: string) => void;
   handleSummary: (total: number) => void;
 };
 
@@ -13,6 +14,7 @@ export default function BatchList({
   idToken,
   refreshKey,
   onAddBatch,
+  onAddAllocate,
   handleSummary,
 }: Props) {
   const [batches, setBatches] = useState<Batch[]>([]);
@@ -115,7 +117,13 @@ export default function BatchList({
               </td>
               <td>
                 <span>
-                  <button>+</button>
+                  <button
+                    onClick={() => {
+                      onAddAllocate(batch.pk);
+                    }}
+                  >
+                    +
+                  </button>
                 </span>
                 <span>
                   <button>view</button>
