@@ -50,7 +50,7 @@ export default function BatchList({
         <thead>
           <tr className="table-header-row">
             <th
-              colSpan={6}
+              colSpan={10}
               style={{
                 textAlign: "center",
                 fontSize: "1.2rem",
@@ -87,23 +87,40 @@ export default function BatchList({
 
           <tr>
             <th>Batch ID</th>
+            <th>Created At</th>
             <th>Total Carbon (KG)</th>
             <th>Factory</th>
             <th>Total kWh</th>
             <th>Total Units</th>
             <th>Grid Factor</th>
+            <th>Uploaded Doc</th>
+            <th>Order Allocations</th>
           </tr>
         </thead>
 
         <tbody>
-          {batches.map((b) => (
-            <tr key={b.pk}>
-              <td>{b.pk}</td>
-              <td>{b.total_carbon_kg}</td>
-              <td>{b.factory_id}</td>
-              <td>{b.total_kwh}</td>
-              <td>{b.total_units}</td>
-              <td>{b.grid_factor}</td>
+          {batches.map((batch) => (
+            <tr key={batch.pk}>
+              <td>{batch.pk}</td>
+              <td>{batch.created_at}</td>
+              <td>{batch.total_carbon_kg}</td>
+              <td>{batch.factory_id}</td>
+              <td>{batch.total_kwh}</td>
+              <td>{batch.total_units}</td>
+              <td>{batch.grid_factor}</td>
+              <td>
+                <a target="_blank" href={batch.evidence_s3_url}>
+                  Doc URL
+                </a>
+              </td>
+              <td>
+                <span>
+                  <button>+</button>
+                </span>
+                <span>
+                  <button>view</button>
+                </span>
+              </td>
             </tr>
           ))}
         </tbody>

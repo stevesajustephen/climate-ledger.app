@@ -20,7 +20,7 @@ export default function NavBar({
       <NavLink to="/">Home</NavLink>
       <NavLink to="/profile">Profile</NavLink>
       <NavLink to="/emissions">Emissions</NavLink>
-      <NavLink to="/report">Report</NavLink>
+      <NavLink to="/report">Batch Reports</NavLink>
 
       {isAuthenticated ? (
         <div style={{ float: "right" }}>

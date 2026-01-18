@@ -6,5 +6,6 @@ export type Batch = {
   total_kwh: number;
   total_units: number;
   grid_factor: number;
-  evidenceS3url?: string;
+  evidence_s3_url?: string;
+  created_at: string;
 };
