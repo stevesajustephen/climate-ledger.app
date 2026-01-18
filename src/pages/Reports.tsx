@@ -3,20 +3,30 @@ import { useState } from "react";
 import { useAuth } from "react-oidc-context";
 import BatchList from "../components/BatchList";
 import DataForm from "../components/DataForm";
-import { createReport } from "../api/reports.api";
+import { allocateOrder, createReport } from "../api/reports.api";
 import Modal from "../components/Modals";
+import EmissionSummary from "../components/EmissionSummary";
+import AllocateOrderForm from "../components/AllocateOrderForm";
 
 export default function Reports() {
   const auth = useAuth();
   const [showForm, setShowForm] = useState(false);
+  const [showAllocateForm, setShowAllocateForm] = useState({
+    show: false,
+    batchId: "",
+  });
   const [refreshKey, setRefreshKey] = useState(0);
+  const [totalEmission, setTotalEmission] = useState(0);
 
   if (!auth.isAuthenticated) {
     return <h2>Please log in to view reports</h2>;
   }
 
+  const handleSummary = (totalEmission = 0) => {
+    setTotalEmission(totalEmission);
+  };
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const handleSubmit = async (data: any) => {
+  const handleReportSubmit = async (data: any) => {
     if (!auth.user?.id_token) return;
 
     try {
@@ -30,21 +40,56 @@ export default function Reports() {
     }
   };
 
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const handleAllocationSubmit = async (data: any) => {
+    if (!auth.user?.id_token) return;
+
+    try {
+      await allocateOrder(data, auth.user.id_token, showAllocateForm.batchId);
+      alert("Order added successfully");
+      setShowAllocateForm({ show: false, batchId: "" });
+      setRefreshKey((k) => k + 1); // refresh list
+    } catch (err) {
+      console.error(err);
+      alert("Failed to submit allocation");
+    }
+  };
+
   return (
     <div>
       {showForm && (
         <Modal onClose={() => setShowForm(false)}>
           <DataForm
-            onSubmit={handleSubmit}
+            onSubmit={handleReportSubmit}
             onCancel={() => setShowForm(false)}
           />
         </Modal>
       )}
 
+      {showAllocateForm.show && (
+        <Modal
+          onClose={() => setShowAllocateForm({ show: false, batchId: "" })}
+        >
+          <AllocateOrderForm
+            onSubmit={handleAllocationSubmit}
+            batchId={showAllocateForm.batchId}
+            onCancel={() => setShowAllocateForm({ show: false, batchId: "" })}
+          />
+        </Modal>
+      )}
+      <EmissionSummary
+        totalEmission={totalEmission}
+        totalProduced={5}
+        totalAssigned={5}
+      />
       <BatchList
         idToken={auth.user?.id_token}
         refreshKey={refreshKey}
         onAddBatch={() => setShowForm(true)}
+        onAddAllocate={(batchId: string) =>
+          setShowAllocateForm({ show: true, batchId })
+        }
+        handleSummary={handleSummary}
       />
     </div>
   );

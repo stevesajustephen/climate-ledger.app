@@ -2,6 +2,7 @@ import { NavLink } from "react-router-dom";
 
 type NavBarProps = {
   isAuthenticated: boolean;
+  role: string;
   userName?: string;
   partnerName?: string;
   onLogin: () => void;
@@ -12,6 +13,7 @@ export default function NavBar({
   isAuthenticated,
   userName,
   partnerName,
+  role,
   onLogin,
   onLogout,
 }: NavBarProps) {
@@ -20,7 +22,10 @@ export default function NavBar({
       <NavLink to="/">Home</NavLink>
       <NavLink to="/profile">Profile</NavLink>
       <NavLink to="/emissions">Emissions</NavLink>
-      <NavLink to="/report">Report</NavLink>
+      {role === "retailer" ? <NavLink to="/orders">Orders</NavLink> : null}
+      {role === "partner" ? (
+        <NavLink to="/report">Production Batches</NavLink>
+      ) : null}
 
       {isAuthenticated ? (
         <div style={{ float: "right" }}>

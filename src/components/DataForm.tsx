@@ -49,6 +49,13 @@ export default function DataForm({ onSubmit, onCancel }: DataFormProps) {
     resetForm();
   };
 
+  const inputStyle = {
+    padding: "8px",
+    borderRadius: "6px",
+    border: "1px solid #ccc",
+    width: "100%",
+  };
+
   return (
     <div>
       <h3 style={{ marginBottom: "16px", textAlign: "center" }}>
@@ -56,111 +63,107 @@ export default function DataForm({ onSubmit, onCancel }: DataFormProps) {
       </h3>
       <form
         onSubmit={handleSubmit}
-        style={{ display: "flex", flexDirection: "column", gap: "12px" }}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "16px",
+        }}
       >
-        <input
-          type="text"
-          placeholder="Batch ID"
-          value={formData.batchId}
-          onChange={(e) =>
-            setFormData({ ...formData, batchId: e.target.value })
-          }
-          required
-          style={{
-            padding: "8px",
-            borderRadius: "6px",
-            border: "1px solid #ccc",
-          }}
-        />
-
-        <input
-          type="text"
-          placeholder="Factory ID"
-          value={formData.factoryId}
-          onChange={(e) =>
-            setFormData({ ...formData, factoryId: e.target.value })
-          }
-          required
-          style={{
-            padding: "8px",
-            borderRadius: "6px",
-            border: "1px solid #ccc",
-          }}
-        />
-
-        <input
-          type="number"
-          placeholder="Total kWh"
-          min="0"
-          value={formData.totalKwh}
-          onChange={(e) =>
-            setFormData({
-              ...formData,
-              totalKwh: e.target.value === "" ? 0 : Number(e.target.value),
-            })
-          }
-          required
-          style={{
-            padding: "8px",
-            borderRadius: "6px",
-            border: "1px solid #ccc",
-          }}
-        />
-
-        <input
-          type="number"
-          placeholder="Total Units"
-          min="0"
-          value={formData.totalUnits}
-          onChange={(e) =>
-            setFormData({
-              ...formData,
-              totalUnits: e.target.value === "" ? 0 : Number(e.target.value),
-            })
-          }
-          required
-          style={{
-            padding: "8px",
-            borderRadius: "6px",
-            border: "1px solid #ccc",
-          }}
-        />
-
-        <input
-          type="number"
-          placeholder="Grid Factor"
-          step="0.01"
-          min="0"
-          value={formData.gridFactor}
-          onChange={(e) =>
-            setFormData({
-              ...formData,
-              gridFactor: e.target.value === "" ? 0 : Number(e.target.value),
-            })
-          }
-          required
-          style={{
-            padding: "8px",
-            borderRadius: "6px",
-            border: "1px solid #ccc",
-          }}
-        />
-
-        <FileUpload
-          folder="evidence"
-          onUploadingChange={setUploading}
-          onUploadComplete={(url) =>
-            setFormData({ ...formData, evidenceS3Url: url })
-          }
-        />
-
+        {/* Two-column layout */}
         <div
           style={{
-            display: "flex",
-            justifyContent: "flex-end",
-            gap: "8px",
-            marginTop: "12px",
+            display: "grid",
+            gridTemplateColumns: "30% 60%",
+            alignItems: "center",
+            gap: "12px",
           }}
+        >
+          <label htmlFor="batchId">Batch ID:</label>
+          <input
+            id="batchId"
+            type="text"
+            value={formData.batchId}
+            onChange={(e) =>
+              setFormData({ ...formData, batchId: e.target.value })
+            }
+            required
+            style={inputStyle}
+          />
+
+          <label htmlFor="factoryId">Factory ID:</label>
+          <input
+            id="factoryId"
+            type="text"
+            value={formData.factoryId}
+            onChange={(e) =>
+              setFormData({ ...formData, factoryId: e.target.value })
+            }
+            required
+            style={inputStyle}
+          />
+
+          <label htmlFor="totalKwh">Total kWh:</label>
+          <input
+            id="totalKwh"
+            type="number"
+            min="0"
+            value={formData.totalKwh}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                totalKwh: e.target.value === "" ? 0 : Number(e.target.value),
+              })
+            }
+            required
+            style={inputStyle}
+          />
+
+          <label htmlFor="totalUnits">Total Units:</label>
+          <input
+            id="totalUnits"
+            type="number"
+            min="0"
+            value={formData.totalUnits}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                totalUnits: e.target.value === "" ? 0 : Number(e.target.value),
+              })
+            }
+            required
+            style={inputStyle}
+          />
+
+          <label htmlFor="gridFactor">Grid Factor:</label>
+          <input
+            id="gridFactor"
+            type="number"
+            step="0.01"
+            min="0"
+            value={formData.gridFactor}
+            onChange={(e) =>
+              setFormData({
+                ...formData,
+                gridFactor: e.target.value === "" ? 0 : Number(e.target.value),
+              })
+            }
+            required
+            style={inputStyle}
+          />
+
+          <label>Evidence File:</label>
+          <FileUpload
+            folder="evidence"
+            onUploadingChange={setUploading}
+            onUploadComplete={(url) =>
+              setFormData({ ...formData, evidenceS3Url: url })
+            }
+          />
+        </div>
+
+        {/* Buttons */}
+        <div
+          style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}
         >
           <button
             type="submit"
