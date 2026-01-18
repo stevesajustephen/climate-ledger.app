@@ -13,13 +13,20 @@ const EmissionSummary = ({
 }: EmissionSummaryProps) => {
   return (
     <div className="emission-summary">
-      <div className="product-allocated">
-        Summary Total Assigned is {totalAssigned}
+      <div className="item">
+        <div> Total Allocated</div>
+        <div>{totalAssigned}</div>
       </div>
-      <div className="product-emissions">
-        Summary Total Emission: {totalEmission} KG
+
+      <div className="item">
+        <div> Total Emission</div>
+        <div>{totalEmission}</div>
       </div>
-      <div>Summary Total Produced is {totalProduced}</div>
+
+      <div className="item">
+        <div> Total Produced</div>
+        <div>{totalProduced}</div>
+      </div>
     </div>
   );
 };
