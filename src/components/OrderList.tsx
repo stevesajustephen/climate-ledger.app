@@ -127,6 +127,23 @@ export default function OrderList({
                   </span>
                 )}
               </td>
+
+              <td>
+                {order.status === "RECEIVED" ? (
+                  <button
+                    onClick={() => setSelectedOrder(order)}
+                    style={{
+                      border: "none",
+                      borderRadius: "4px",
+                      padding: "6px 12px",
+                      cursor: "pointer",
+                      fontSize: "0.8rem",
+                    }}
+                  >
+                    publish
+                  </button>
+                ) : null}
+              </td>
             </tr>
           ))}
         </tbody>
