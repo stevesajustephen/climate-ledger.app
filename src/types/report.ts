@@ -34,6 +34,8 @@ export type Order = {
   order_id: string;
   created_at: string;
   production_co2_kg: number;
+  transport_co2_kg?: number;
+  total_order_co2_kg?: number;
   destination?: string;
   partner_id: string;
   status: string;
