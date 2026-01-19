@@ -1,31 +1,31 @@
 import React from "react";
 
 type EmissionSummaryProps = {
-  totalEmission: number;
-  totalProduced: number;
-  totalAssigned: number;
+  firstIndex: { label: string; value: number };
+  secondIndex: { label: string; value: number };
+  thirdIndex: { label: string; value: number };
 };
 
 const EmissionSummary = ({
-  totalEmission,
-  totalProduced,
-  totalAssigned,
+  firstIndex,
+  secondIndex,
+  thirdIndex,
 }: EmissionSummaryProps) => {
   return (
     <div className="emission-summary">
       <div className="item">
-        <div> Total Allocated</div>
-        <div>{totalAssigned}</div>
+        <div> {firstIndex.label}</div>
+        <div>{firstIndex.value}</div>
       </div>
 
       <div className="item">
-        <div> Total Emission</div>
-        <div>{totalEmission}</div>
+        <div> {secondIndex.label}</div>
+        <div>{secondIndex.value}</div>
       </div>
 
       <div className="item">
-        <div> Total Produced</div>
-        <div>{totalProduced}</div>
+        <div> {thirdIndex.label}</div>
+        <div>{thirdIndex.value}</div>
       </div>
     </div>
   );
