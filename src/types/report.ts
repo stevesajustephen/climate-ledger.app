@@ -26,3 +26,15 @@ export type AllocOrderPayload = {
   unitWeight: number;
   destination: string;
 };
+
+export type Order = {
+  pk: string;
+  sk: string;
+  order_quantity: number;
+  order_id: string;
+  created_at: string;
+  production_co2_kg: number;
+  destination?: string;
+  partner_id: string;
+  status: string;
+};

@@ -3,7 +3,7 @@ import { useState } from "react";
 import { useAuth } from "react-oidc-context";
 import BatchList from "../components/BatchList";
 import DataForm from "../components/DataForm";
-import { allocateOrder, createReport } from "../api/reports.api";
+import { allocateOrder, createReport } from "../api/partner.api";
 import Modal from "../components/Modals";
 import EmissionSummary from "../components/EmissionSummary";
 import AllocateOrderForm from "../components/AllocateOrderForm";
