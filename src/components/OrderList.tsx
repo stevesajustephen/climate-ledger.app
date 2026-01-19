@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { QRCodeSVG } from "qrcode.react";
 import type { Order } from "../types/report";
 import Modal from "./Modals"; // Adjust path to your Modal.tsx
 
@@ -263,6 +264,7 @@ export default function OrderList({
         </Modal>
       )}
 
+      {/* QR Modal */}
       {selectedQR && (
         <Modal onClose={() => setSelectedQR(undefined)}>
           <div
@@ -293,6 +295,25 @@ export default function OrderList({
               Share this link or scan the code to view the sustainability
               passport.
             </p>
+
+            <div
+              style={{
+                padding: "20px",
+                backgroundColor: "#fff",
+                border: "1px solid #eee",
+                borderRadius: "12px",
+                display: "inline-block",
+                boxShadow: "0 2px 10px rgba(0,0,0,0.05)",
+                marginBottom: "20px",
+              }}
+            >
+              <QRCodeSVG
+                value={`${window.location.origin}/verify/${selectedQR}`}
+                size={180}
+                level="H" // High error correction (makes it easier to scan)
+                includeMargin={true}
+              />
+            </div>
 
             {/* 2. Link Preview Box */}
             <div
