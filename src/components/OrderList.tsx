@@ -9,6 +9,7 @@ interface OrderListProps {
     batchId: string,
     orderId: string,
     distance: number,
+    productNmae: string,
   ) => Promise<void>;
 }
 
@@ -19,14 +20,21 @@ export default function OrderList({
 }: OrderListProps) {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
   const [distance, setDistance] = useState<string>("");
+  const [productName, setProductName] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleSubmit = async () => {
-    if (!selectedOrder || !distance) return;
+    if (!selectedOrder || !distance || !productName) return;
+
     setIsSubmitting(true);
     try {
       const cleanBatchId = selectedOrder.pk.replace("BATCH#", "");
-      await onConfirm(cleanBatchId, selectedOrder.order_id, Number(distance));
+      await onConfirm(
+        cleanBatchId,
+        selectedOrder.order_id,
+        Number(distance),
+        productName,
+      );
       setSelectedOrder(null);
       setDistance("");
     } catch (err) {
@@ -70,7 +78,7 @@ export default function OrderList({
             <th>Partner ID</th>
             <th>Status</th>
             <th>Actions</th>
-            <th>publish</th>
+            <th>Passport</th>
           </tr>
         </thead>
         <tbody>
@@ -123,7 +131,7 @@ export default function OrderList({
                       fontWeight: "bold",
                     }}
                   >
-                    Verified ✓
+                    Verified ✓<button>view</button>
                   </span>
                 )}
               </td>
@@ -140,7 +148,7 @@ export default function OrderList({
                       fontSize: "0.8rem",
                     }}
                   >
-                    publish
+                    {`View/Publish QR.${order.public_slug ? order.public_slug : ""}`}
                   </button>
                 ) : null}
               </td>
@@ -177,6 +185,30 @@ export default function OrderList({
                 value={distance}
                 onChange={(e) => setDistance(e.target.value)}
                 placeholder="Enter kilometers traveled..."
+                style={{
+                  width: "90%",
+                  padding: "12px",
+                  borderRadius: "6px",
+                  border: "1px solid #d1d5db",
+                  fontSize: "1rem",
+                }}
+                autoFocus
+              />
+
+              <label
+                style={{
+                  display: "block",
+                  marginBottom: "8px",
+                  fontWeight: 600,
+                }}
+              >
+                Product Name
+              </label>
+              <input
+                type="text"
+                value={productName}
+                onChange={(e) => setProductName(e.target.value)}
+                placeholder="Enter Product Name..."
                 style={{
                   width: "90%",
                   padding: "12px",

@@ -46,11 +46,13 @@ export default function Orders({ retailerId }: { retailerId: string }) {
     batchId: string,
     orderId: string,
     distanceKm: number,
+    productName: string,
   ) => {
     await confirmOrderReceipt(auth.user?.id_token as string, retailerId, {
       batchId,
       orderId,
       distanceKm,
+      productName,
     });
     await loadData();
   };

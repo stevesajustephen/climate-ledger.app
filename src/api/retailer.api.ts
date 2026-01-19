@@ -20,7 +20,12 @@ export async function fetchRetailerOrders(idToken: string, retailerId = "") {
 export async function confirmOrderReceipt(
   idToken: string,
   retailerId: string,
-  payload: { batchId: string; orderId: string; distanceKm: number },
+  payload: {
+    batchId: string;
+    orderId: string;
+    distanceKm: number;
+    productName: string;
+  },
 ) {
   const res = await fetch(
     `${AWS_CONFIG.API_BASE_URL}/${AWS_CONFIG.STAGE}/retailer/${retailerId}/orders`,
