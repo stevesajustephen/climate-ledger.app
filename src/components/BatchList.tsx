@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { getBatches } from "../api/reports.api";
+import { getBatches } from "../api/partner.api";
 import type { Batch } from "../types/report";
 
 type Props = {
