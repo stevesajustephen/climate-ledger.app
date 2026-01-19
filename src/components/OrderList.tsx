@@ -19,6 +19,7 @@ export default function OrderList({
   onConfirm,
 }: OrderListProps) {
   const [selectedOrder, setSelectedOrder] = useState<Order | null>(null);
+  const [selectedQR, setSelectedQR] = useState<string | undefined>(undefined);
   const [distance, setDistance] = useState<string>("");
   const [productName, setProductName] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -139,7 +140,7 @@ export default function OrderList({
               <td>
                 {order.status === "RECEIVED" ? (
                   <button
-                    onClick={() => setSelectedOrder(order)}
+                    onClick={() => setSelectedQR(order.public_slug)}
                     style={{
                       border: "none",
                       borderRadius: "4px",
@@ -148,7 +149,7 @@ export default function OrderList({
                       fontSize: "0.8rem",
                     }}
                   >
-                    {`View/Publish QR.${order.public_slug ? order.public_slug : ""}`}
+                    {`QR Code ${order.public_slug ? order.public_slug : ""}`}
                   </button>
                 ) : null}
               </td>
@@ -157,7 +158,7 @@ export default function OrderList({
         </tbody>
       </table>
 
-      {/* --- USING YOUR REUSABLE MODAL --- */}
+      {/* Confirm Modal */}
       {selectedOrder && (
         <Modal onClose={() => setSelectedOrder(null)}>
           <div style={{ textAlign: "left" }}>
@@ -256,6 +257,126 @@ export default function OrderList({
                 }}
               >
                 {isSubmitting ? "Processing..." : "Confirm & Finalize"}
+              </button>
+            </div>
+          </div>
+        </Modal>
+      )}
+
+      {selectedQR && (
+        <Modal onClose={() => setSelectedQR(undefined)}>
+          <div
+            style={{
+              textAlign: "center",
+              fontFamily: "sans-serif",
+              padding: "10px",
+            }}
+          >
+            {/* 1. Header */}
+            <h2
+              style={{
+                marginTop: 0,
+                color: "#111827",
+                fontSize: "1.5rem",
+                marginBottom: "8px",
+              }}
+            >
+              Public QR Link
+            </h2>
+            <p
+              style={{
+                color: "#6b7280",
+                fontSize: "0.9rem",
+                marginBottom: "24px",
+              }}
+            >
+              Share this link or scan the code to view the sustainability
+              passport.
+            </p>
+
+            {/* 2. Link Preview Box */}
+            <div
+              style={{
+                backgroundColor: "#f9fafb",
+                border: "1px solid #e5e7eb",
+                borderRadius: "8px",
+                padding: "12px",
+                marginBottom: "24px",
+                display: "flex",
+                flexDirection: "column",
+                alignItems: "center",
+                gap: "10px",
+              }}
+            >
+              <span
+                style={{
+                  fontSize: "0.75rem",
+                  color: "#9ca3af",
+                  fontWeight: "bold",
+                  textTransform: "uppercase",
+                }}
+              >
+                Passport URL
+              </span>
+              <a
+                href={`${window.location.origin}/verify/${selectedQR}`}
+                target="_blank"
+                rel="noreferrer"
+                style={{
+                  color: "#2563eb",
+                  textDecoration: "none",
+                  fontSize: "0.95rem",
+                  fontWeight: "500",
+                  wordBreak: "break-all",
+                }}
+              >
+                {window.location.origin}/verify/{selectedQR}
+              </a>
+            </div>
+
+            {/* 3. Footer Actions */}
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "center",
+                gap: "12px",
+                marginTop: "20px",
+                borderTop: "1px solid #f3f4f6",
+                paddingTop: "20px",
+              }}
+            >
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(
+                    `${window.location.origin}/verify/${selectedQR}`,
+                  );
+                  alert("Link copied to clipboard!");
+                }}
+                style={{
+                  padding: "10px 20px",
+                  borderRadius: "6px",
+                  border: "none",
+                  backgroundColor: "#2d6a4f", // Same green as your passport
+                  color: "#fff",
+                  cursor: "pointer",
+                  fontWeight: "bold",
+                }}
+              >
+                Copy Link
+              </button>
+
+              <button
+                onClick={() => setSelectedQR(undefined)}
+                style={{
+                  padding: "10px 20px",
+                  borderRadius: "6px",
+                  border: "1px solid #d1d5db",
+                  backgroundColor: "#fff",
+                  color: "#374151",
+                  cursor: "pointer",
+                }}
+              >
+                Close
               </button>
             </div>
           </div>

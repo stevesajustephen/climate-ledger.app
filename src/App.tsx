@@ -7,6 +7,7 @@ import { AWS_CONFIG } from "./config/constants";
 import Home from "./pages/Home";
 import Reports from "./pages/Reports";
 import Orders from "./pages/Orders";
+import PublicPassport from "./pages/PublicPassport";
 
 function Layout() {
   const auth = useAuth();
@@ -48,6 +49,8 @@ export default function App() {
   return (
     <div className="wrapper">
       <Routes>
+        <Route path="/verify/:slug" element={<PublicPassport />} />
+
         <Route element={<Layout />}>
           {/* Public / Common Routes */}
           <Route path="/" element={<Home />} />
@@ -58,7 +61,11 @@ export default function App() {
           <Route
             path="/orders"
             element={
-              role === "retailer" ? <Orders /> : <Navigate to="/" replace />
+              role === "retailer" ? (
+                <Orders retailerId={""} />
+              ) : (
+                <Navigate to="/" replace />
+              )
             }
           />
 
