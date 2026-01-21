@@ -39,4 +39,5 @@ export type Order = {
   destination?: string;
   partner_id: string;
   status: string;
+  public_slug?: string;
 };
