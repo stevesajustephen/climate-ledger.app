@@ -3,10 +3,10 @@ import { useParams } from "react-router-dom";
 import { fetchPublicDisclosure } from "../api/publc.api";
 
 interface DisclosureData {
-  product_name: string;
-  total_co2_kg: string;
-  transport_co2_kg: string;
-  verified_at: string;
+  productName: string;
+  totalCo2Kg: string;
+  transportCo2Kg: string;
+  verifiedAt: string;
   origin: string;
   slug: string;
 }
@@ -116,7 +116,7 @@ export default function PublicPassport() {
                     fontWeight: "bold",
                   }}
                 >
-                  {data.product_name}
+                  {data.productName}
                 </td>
               </tr>
               <tr>
@@ -182,7 +182,7 @@ export default function PublicPassport() {
                     borderBottom: "1px solid #eee",
                   }}
                 >
-                  {new Date(data.verified_at).toLocaleDateString()}
+                  {new Date(data.verifiedAt).toLocaleDateString()}
                 </td>
               </tr>
               <tr>
@@ -204,7 +204,7 @@ export default function PublicPassport() {
                     borderBottom: "1px solid #eee",
                   }}
                 >
-                  {data.transport_co2_kg} kg CO2e
+                  {data.transportCo2Kg} kg CO2e
                 </td>
               </tr>
               <tr>
@@ -227,7 +227,7 @@ export default function PublicPassport() {
                     fontWeight: "black",
                   }}
                 >
-                  {data.total_co2_kg} kg
+                  {data.totalCo2Kg} kg
                 </td>
               </tr>
             </tbody>
