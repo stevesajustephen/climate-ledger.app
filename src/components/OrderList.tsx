@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import type { Order } from "../types/report";
 import Modal from "./Modals"; // Adjust path to your Modal.tsx

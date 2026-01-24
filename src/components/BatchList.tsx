@@ -1,48 +1,20 @@
-import { useEffect, useState } from "react";
-import { getBatches } from "../api/partner.api";
 import type { Batch } from "../types/report";
 
 type Props = {
-  idToken?: string;
-  refreshKey?: number;
+  batches: Batch[];
+  loading: boolean;
+  error: string | null;
   onAddBatch?: () => void;
   onAddAllocate: (batchId: string) => void;
-  handleSummary: (total: number) => void;
 };
 
 export default function BatchList({
-  idToken,
-  refreshKey,
+  batches,
+  loading,
+  error,
   onAddBatch,
   onAddAllocate,
-  handleSummary,
 }: Props) {
-  const [batches, setBatches] = useState<Batch[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (!idToken) return;
-
-    const fetchBatches = async () => {
-      try {
-        const data = await getBatches(idToken);
-        setBatches(data);
-        const totalEmissions = data.reduce((total: number, record: Batch) => {
-          return total + record.totalCarbonKg;
-        }, 0);
-        handleSummary(totalEmissions);
-      } catch (err) {
-        console.log(err);
-        setError("Failed to load batches");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchBatches();
-  }, [idToken, refreshKey]);
-
   if (loading) return <p>Loading batches...</p>;
   if (error) return <p>{error}</p>;
 
@@ -51,14 +23,7 @@ export default function BatchList({
       <table className="batch-table">
         <thead>
           <tr className="table-header-row">
-            <th
-              colSpan={10}
-              style={{
-                textAlign: "center",
-                fontSize: "1.2rem",
-                padding: "0",
-              }}
-            >
+            <th colSpan={10} style={{ textAlign: "center", padding: "0" }}>
               <div
                 style={{
                   display: "flex",
@@ -116,18 +81,7 @@ export default function BatchList({
                 </a>
               </td>
               <td>
-                <span>
-                  <button
-                    onClick={() => {
-                      onAddAllocate(batch.id);
-                    }}
-                  >
-                    +
-                  </button>
-                </span>
-                <span>
-                  <button>view</button>
-                </span>
+                <button onClick={() => onAddAllocate(batch.id)}>+</button>
               </td>
             </tr>
           ))}
