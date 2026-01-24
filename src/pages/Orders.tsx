@@ -13,12 +13,12 @@ export default function Orders({ retailerId }: { retailerId: string }) {
   const confirmedOrders = orders.filter((o) => o.status === "RECEIVED");
 
   const totalEmission = confirmedOrders.reduce(
-    (sum, o) => sum + (o.total_order_co2_kg || 0),
+    (sum, order) => sum + (order.totalOrderCo2Kg || 0),
     0,
   );
 
   const totalUnits = confirmedOrders.reduce(
-    (sum, o) => sum + (o.order_quantity || 0),
+    (sum, order) => sum + (order.orderQuantity || 0),
     0,
   );
 

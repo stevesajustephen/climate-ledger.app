@@ -29,7 +29,7 @@ export default function BatchList({
         const data = await getBatches(idToken);
         setBatches(data);
         const totalEmissions = data.reduce((total: number, record: Batch) => {
-          return total + record.total_carbon_kg;
+          return total + record.totalCarbonKg;
         }, 0);
         handleSummary(totalEmissions);
       } catch (err) {
@@ -102,16 +102,16 @@ export default function BatchList({
 
         <tbody>
           {batches.map((batch) => (
-            <tr key={batch.pk}>
-              <td>{batch.pk}</td>
-              <td>{batch.created_at}</td>
-              <td>{batch.total_carbon_kg}</td>
-              <td>{batch.factory_id}</td>
-              <td>{batch.total_kwh}</td>
-              <td>{batch.total_units}</td>
-              <td>{batch.grid_factor}</td>
+            <tr key={batch.id}>
+              <td>{batch.id}</td>
+              <td>{batch.createdAt}</td>
+              <td>{batch.totalCarbonKg}</td>
+              <td>{batch.factoryId}</td>
+              <td>{batch.totalKwh}</td>
+              <td>{batch.totalUnits}</td>
+              <td>{batch.gridFactor}</td>
               <td>
-                <a target="_blank" href={batch.evidence_s3_url}>
+                <a target="_blank" href={batch.evidenceS3Url}>
                   Doc URL
                 </a>
               </td>
@@ -119,7 +119,7 @@ export default function BatchList({
                 <span>
                   <button
                     onClick={() => {
-                      onAddAllocate(batch.pk);
+                      onAddAllocate(batch.id);
                     }}
                   >
                     +

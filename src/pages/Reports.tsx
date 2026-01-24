@@ -79,8 +79,8 @@ export default function Reports() {
       )}
       <EmissionSummary
         firstIndex={{ label: "Total Emission", value: totalEmission }}
-        secondIndex={{ label: "Total Produced", value: 10 }}
-        thirdIndex={{ label: "Total Assigned", value: 10 }}
+        secondIndex={{ label: "Total Produced", value: 0 }}
+        thirdIndex={{ label: "Total Assigned", value: 0 }}
       />
       <BatchList
         idToken={auth.user?.id_token}

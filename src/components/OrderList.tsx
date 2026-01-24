@@ -30,10 +30,10 @@ export default function OrderList({
 
     setIsSubmitting(true);
     try {
-      const cleanBatchId = selectedOrder.pk.replace("BATCH#", "");
+      const cleanBatchId = selectedOrder.batchId.replace("BATCH#", "");
       await onConfirm(
         cleanBatchId,
-        selectedOrder.order_id,
+        selectedOrder.orderId,
         Number(distance),
         productName,
       );
@@ -85,25 +85,24 @@ export default function OrderList({
         </thead>
         <tbody>
           {orders.map((order) => (
-            <tr key={`${order.pk}-${order.sk}`}>
-              <td style={{ fontWeight: "bold" }}>{order.order_id}</td>
-              <td>{order.pk.replace("BATCH#", "")}</td>
-              <td>{new Date(order.created_at).toLocaleDateString()}</td>
-              <td>{order.order_quantity}</td>
+            <tr key={`${order.batchId}-${order.sk}`}>
+              <td style={{ fontWeight: "bold" }}>{order.orderId}</td>
+              <td>{order.batchId.replace("BATCH#", "")}</td>
+              <td>{new Date(order.createdAt).toLocaleDateString()}</td>
+              <td>{order.orderQuantity}</td>
               <td style={{ color: "#059669", fontWeight: "bold" }}>
-                {order.production_co2_kg.toFixed(2)}
+                {order.productionCo2Kg.toFixed(2)}
               </td>
 
               <td style={{ color: "#059669", fontWeight: "bold" }}>
-                {order.transport_co2_kg && order.transport_co2_kg.toFixed(2)}
+                {order.transportCo2Kg && order.transportCo2Kg.toFixed(2)}
               </td>
 
               <td style={{ color: "#b91b1bff", fontWeight: "bold" }}>
-                {order.total_order_co2_kg &&
-                  order.total_order_co2_kg.toFixed(2)}
+                {order.totalOrderCo2Kg && order.totalOrderCo2Kg.toFixed(2)}
               </td>
               <td>{order.destination}</td>
-              <td>{order.partner_id}</td>
+              <td>{order.partnerId}</td>
               <td>
                 <span className={`status-badge ${order.status.toLowerCase()}`}>
                   {order.status}
@@ -141,7 +140,7 @@ export default function OrderList({
               <td>
                 {order.status === "RECEIVED" ? (
                   <button
-                    onClick={() => setSelectedQR(order.public_slug)}
+                    onClick={() => setSelectedQR(order.publicSlug)}
                     style={{
                       border: "none",
                       borderRadius: "4px",
@@ -150,7 +149,7 @@ export default function OrderList({
                       fontSize: "0.8rem",
                     }}
                   >
-                    {`QR Code ${order.public_slug ? order.public_slug : ""}`}
+                    {`QR Code ${order.publicSlug ? order.publicSlug : ""}`}
                   </button>
                 ) : null}
               </td>
@@ -167,7 +166,7 @@ export default function OrderList({
               Finalize Order Receipt
             </h2>
             <p style={{ color: "#4b5563", fontSize: "0.9rem" }}>
-              Confirming receipt for <strong>{selectedOrder.order_id}</strong>.
+              Confirming receipt for <strong>{selectedOrder.orderId}</strong>.
               This will calculate the logistics carbon footprint based on
               distance.
             </p>
@@ -218,7 +217,6 @@ export default function OrderList({
                   border: "1px solid #d1d5db",
                   fontSize: "1rem",
                 }}
-                autoFocus
               />
             </div>
 
