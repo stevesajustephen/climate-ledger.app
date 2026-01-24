@@ -8,8 +8,23 @@ export default function Home() {
   }
 
   if (!auth.isAuthenticated) {
-    return <h2>Please log in</h2>;
+    return (
+      <>
+        <br />
+        <br />
+        <h2>Welcome to Climate Ledger</h2>
+        <h3>Please log in</h3>
+      </>
+    );
   }
 
-  return <div>Home {auth.user?.profile.email}</div>;
+  return (
+    <div>
+      {" "}
+      <br />
+      <br />
+      <h2>Welcome to Climate Ledger Home</h2>
+      <h3></h3> {auth.user?.profile.email}
+    </div>
+  );
 }
