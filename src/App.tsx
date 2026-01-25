@@ -9,7 +9,7 @@ import Reports from "./pages/Reports";
 import Orders from "./pages/Orders";
 import PublicPassport from "./pages/PublicPassport";
 import Profile from "./pages/Profile";
-import Emission from "./pages/Emission";
+import Emissions from "./pages/Emission";
 
 function Layout() {
   const auth = useAuth();
@@ -57,7 +57,7 @@ export default function App() {
           {/* Public / Common Routes */}
           <Route path="/" element={<Home />} />
           <Route path="/profile" element={<Profile />} />
-          <Route path="/emissions" element={<Emission />} />
+          <Route path="/emissions" element={<Emissions retailerId={""} />} />
 
           {/* RETAILER ONLY: The Order List and Final Emission verification */}
           <Route
