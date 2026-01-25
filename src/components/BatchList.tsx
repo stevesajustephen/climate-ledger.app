@@ -1,3 +1,4 @@
+import { useMemo } from "react";
 import type { Batch } from "../types/report";
 
 type Props = {
@@ -15,6 +16,15 @@ export default function BatchList({
   onAddBatch,
   onAddAllocate,
 }: Props) {
+  const sortedBatches = useMemo(() => {
+    if (!batches) return [];
+
+    return [...batches].sort((a, b) => {
+      const dateA = new Date(a.createdAt).getTime();
+      const dateB = new Date(b.createdAt).getTime();
+      return dateB - dateA;
+    });
+  }, [batches]);
   if (loading) return <p>Loading batches...</p>;
   if (error) return <p>{error}</p>;
 
@@ -66,7 +76,7 @@ export default function BatchList({
         </thead>
 
         <tbody>
-          {batches.map((batch) => (
+          {sortedBatches.map((batch) => (
             <tr key={batch.id}>
               <td>{batch.id}</td>
               <td>{batch.createdAt}</td>
