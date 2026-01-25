@@ -4,9 +4,18 @@ import { Outlet } from "react-router-dom";
 import NavBar from "./NavBar";
 import { AWS_CONFIG } from "../config/constants";
 
+export type AuthContextType = {
+  isAuthenticated: boolean;
+  role: string | null;
+  orgId: string | null;
+  email: string | undefined;
+};
+
 export default function Layout() {
   const auth = useAuth();
+  const { isAuthenticated } = auth;
   const { role, orgId } = useUserInfo();
+  const email = auth.user?.profile?.email;
 
   const handleLogin = () => auth.signinRedirect();
 
@@ -21,15 +30,15 @@ export default function Layout() {
   return (
     <div className="app-layout">
       <NavBar
-        role={role}
-        isAuthenticated={auth.isAuthenticated}
+        role={role || ""}
+        isAuthenticated={isAuthenticated}
         userName={auth.user?.profile?.email}
         partnerName={orgId ? `${orgId} (${role})` : "Guest"}
         onLogin={handleLogin}
         onLogout={handleLogout}
       />
       <main className="main-content">
-        <Outlet />
+        <Outlet context={{ isAuthenticated, role, orgId, email }} />
       </main>
     </div>
   );

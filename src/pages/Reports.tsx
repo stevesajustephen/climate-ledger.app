@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
-
 import { useAuth } from "react-oidc-context";
 import BatchList from "../components/BatchList";
 import DataForm from "../components/DataForm";
@@ -57,8 +55,8 @@ export default function Reports() {
       )}
 
       <EmissionSummary
-        firstIndex={{ label: "Total Emission", value: totalEmission }}
-        secondIndex={{ label: "Total Produced", value: 0 }}
+        firstIndex={{ label: "Total Produced", value: 0 }}
+        secondIndex={{ label: "Total Emission", value: totalEmission }}
         thirdIndex={{ label: "Total Assigned", value: 0 }}
       />
 

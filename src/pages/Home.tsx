@@ -1,30 +1,29 @@
-import { useAuth } from "react-oidc-context";
+import { useOutletContext } from "react-router-dom";
+import type { AuthContextType } from "../components/Layout";
 
 export default function Home() {
-  const auth = useAuth();
-
-  if (auth.isLoading) {
-    return <h2>Loading...</h2>;
-  }
-
-  if (!auth.isAuthenticated) {
-    return (
-      <>
-        <br />
-        <br />
-        <h2>Welcome to Climate Ledger</h2>
-        <h3>Please log in</h3>
-      </>
-    );
-  }
+  const { isAuthenticated, role, orgId, email } =
+    useOutletContext<AuthContextType>();
 
   return (
-    <div>
-      {" "}
-      <br />
-      <br />
-      <h2>Welcome to Climate Ledger Home</h2>
-      <h3></h3> {auth.user?.profile.email}
+    <div className="p-8">
+      <h1>Welcome to the Climate Ledger</h1>
+      {isAuthenticated ? (
+        <>
+          <h2>
+            Welcome back,
+            <span style={{ color: "green", fontSize: "2rem" }}>
+              {" "}
+              {email?.split("@")[0]}!
+            </span>
+          </h2>
+          <h3>
+            {role} ({orgId})
+          </h3>
+        </>
+      ) : (
+        <p>Please log in to see your carbon data.</p>
+      )}
     </div>
   );
 }
