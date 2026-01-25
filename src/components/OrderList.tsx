@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import { useMemo, useState } from "react";
 import { QRCodeSVG } from "qrcode.react";
 import type { Order } from "../types/report";
 import Modal from "./Modals"; // Adjust path to your Modal.tsx
@@ -24,6 +24,16 @@ export default function OrderList({
   const [distance, setDistance] = useState<string>("");
   const [productName, setProductName] = useState<string>("");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const sortedOrders = useMemo(() => {
+    if (!orders) return [];
+
+    return [...orders].sort((a, b) => {
+      const dateA = new Date(a.createdAt).getTime();
+      const dateB = new Date(b.createdAt).getTime();
+      return dateB - dateA;
+    });
+  }, [orders]);
 
   const handleSubmit = async () => {
     if (!selectedOrder || !distance || !productName) return;
@@ -84,7 +94,7 @@ export default function OrderList({
           </tr>
         </thead>
         <tbody>
-          {orders.map((order) => (
+          {sortedOrders.map((order) => (
             <tr key={`${order.batchId}-${order.sk}`}>
               <td style={{ fontWeight: "bold" }}>{order.orderId}</td>
               <td>{order.batchId.replace("BATCH#", "")}</td>

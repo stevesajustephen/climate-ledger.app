@@ -5,6 +5,7 @@ export type Batch = {
   factoryId: string;
   totalKwh: number;
   totalUnits: number;
+  remainingUnits: number;
   gridFactor: number;
   evidenceS3Url?: string;
   createdAt: string;

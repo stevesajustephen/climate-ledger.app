@@ -1,5 +1,3 @@
-import React from "react";
-
 type EmissionSummaryProps = {
   firstIndex: { label: string; value: number };
   secondIndex: { label: string; value: number };

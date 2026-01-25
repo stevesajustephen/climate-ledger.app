@@ -1,59 +1,35 @@
-// pages/Reports.tsx
-import { useState } from "react";
 import { useAuth } from "react-oidc-context";
 import BatchList from "../components/BatchList";
 import DataForm from "../components/DataForm";
-import { allocateOrder, createReport } from "../api/partner.api";
 import Modal from "../components/Modals";
 import EmissionSummary from "../components/EmissionSummary";
 import AllocateOrderForm from "../components/AllocateOrderForm";
+import { useBatches } from "../hooks/useBatches";
+import { useReportActions } from "../hooks/useReportActions";
+import { useState } from "react";
 
 export default function Reports() {
   const auth = useAuth();
-  const [showForm, setShowForm] = useState(false);
-  const [showAllocateForm, setShowAllocateForm] = useState({
-    show: false,
-    batchId: "",
-  });
+
   const [refreshKey, setRefreshKey] = useState(0);
-  const [totalEmission, setTotalEmission] = useState(0);
 
-  if (!auth.isAuthenticated) {
-    return <h2>Please log in to view reports</h2>;
-  }
+  const triggerRefresh = () => setRefreshKey((k) => k + 1);
 
-  const handleSummary = (totalEmission = 0) => {
-    setTotalEmission(totalEmission);
-  };
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const handleReportSubmit = async (data: any) => {
-    if (!auth.user?.id_token) return;
+  const { batches, loading, error, totalEmission } = useBatches(
+    auth.user?.id_token,
+    refreshKey,
+  );
 
-    try {
-      await createReport(data, auth.user.id_token);
-      alert("Batch added successfully");
-      setShowForm(false);
-      setRefreshKey((k) => k + 1); // refresh list
-    } catch (err) {
-      console.error(err);
-      alert("Failed to submit batch");
-    }
-  };
+  const {
+    showForm,
+    setShowForm,
+    showAllocateForm,
+    setShowAllocateForm,
+    handleReportSubmit,
+    handleAllocationSubmit,
+  } = useReportActions(auth.user?.id_token, triggerRefresh);
 
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const handleAllocationSubmit = async (data: any) => {
-    if (!auth.user?.id_token) return;
-
-    try {
-      await allocateOrder(data, auth.user.id_token, showAllocateForm.batchId);
-      alert("Order added successfully");
-      setShowAllocateForm({ show: false, batchId: "" });
-      setRefreshKey((k) => k + 1); // refresh list
-    } catch (err) {
-      console.error(err);
-      alert("Failed to submit allocation");
-    }
-  };
+  if (!auth.isAuthenticated) return <h2>Please log in to view reports</h2>;
 
   return (
     <div>
@@ -77,19 +53,21 @@ export default function Reports() {
           />
         </Modal>
       )}
+
       <EmissionSummary
-        firstIndex={{ label: "Total Emission", value: totalEmission }}
-        secondIndex={{ label: "Total Produced", value: 0 }}
+        firstIndex={{ label: "Total Produced", value: 0 }}
+        secondIndex={{ label: "Total Emission", value: totalEmission }}
         thirdIndex={{ label: "Total Assigned", value: 0 }}
       />
+
       <BatchList
-        idToken={auth.user?.id_token}
-        refreshKey={refreshKey}
+        batches={batches}
+        loading={loading}
+        error={error}
         onAddBatch={() => setShowForm(true)}
-        onAddAllocate={(batchId: string) =>
+        onAddAllocate={(batchId) =>
           setShowAllocateForm({ show: true, batchId })
         }
-        handleSummary={handleSummary}
       />
     </div>
   );

@@ -1,46 +1,24 @@
-import React, { useEffect, useState } from "react";
-import { fetchRetailerOrders, confirmOrderReceipt } from "../api/retailer.api";
+import { useState } from "react";
 import { useAuth } from "react-oidc-context";
 import OrderList from "../components/OrderList";
-import type { Order } from "../types/report";
 import EmissionSummary from "../components/EmissionSummary";
+import { useRetailerOrders } from "../hooks/useRetailerOrders";
+import { useConfirmOrder } from "../hooks/useConfirmOrder";
 
 export default function Orders({ retailerId }: { retailerId: string }) {
   const auth = useAuth();
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [refreshKey, setRefreshKey] = useState(0);
 
-  const confirmedOrders = orders.filter((o) => o.status === "RECEIVED");
-
-  const totalEmission = confirmedOrders.reduce(
-    (sum, order) => sum + (order.totalOrderCo2Kg || 0),
-    0,
+  const { orders, loading, stats } = useRetailerOrders(
+    auth.user?.id_token,
+    retailerId,
+    refreshKey,
   );
 
-  const totalUnits = confirmedOrders.reduce(
-    (sum, order) => sum + (order.orderQuantity || 0),
-    0,
+  const { confirm, isSubmitting } = useConfirmOrder(
+    auth.user?.id_token,
+    retailerId,
   );
-
-  const avgCarbonPerUnit = totalUnits > 0 ? totalEmission / totalUnits : 0;
-
-  const loadData = async () => {
-    try {
-      const data = await fetchRetailerOrders(
-        auth.user?.id_token as string,
-        retailerId,
-      );
-      setOrders(data);
-    } catch (err) {
-      console.error(err);
-    } finally {
-      setLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    loadData();
-  }, [auth.user?.id_token, retailerId]);
 
   const handleConfirm = async (
     batchId: string,
@@ -48,33 +26,32 @@ export default function Orders({ retailerId }: { retailerId: string }) {
     distanceKm: number,
     productName: string,
   ) => {
-    await confirmOrderReceipt(auth.user?.id_token as string, retailerId, {
-      batchId,
-      orderId,
-      distanceKm,
-      productName,
-    });
-    await loadData();
+    await confirm(
+      { batchId, orderId, distanceKm, productName },
+      () => setRefreshKey((prev) => prev + 1), // Trigger re-fetch
+    );
   };
 
-  if (loading) return <div className="p-8">Loading your orders...</div>;
+  if (loading)
+    return <div className="p-8 font-medium">Loading ledger data...</div>;
 
   return (
-    <div>
+    <div className="orders-container">
       <EmissionSummary
         firstIndex={{
-          label: "Total Emission",
-          value: Number(totalEmission.toFixed(2)),
+          label: "Total Emission (kg)",
+          value: Number(stats.totalEmission.toFixed(2)),
         }}
         secondIndex={{
-          label: "Avg Carbon Per Unit",
-          value: Number(avgCarbonPerUnit.toFixed(2)),
+          label: "Avg Carbon / Unit",
+          value: Number(stats.avgCarbon.toFixed(2)),
         }}
         thirdIndex={{
-          label: "Total Units",
-          value: Number(totalUnits.toFixed(2)),
+          label: "Total Units Verified",
+          value: stats.totalUnits,
         }}
       />
+
       <div className="p-4">
         <OrderList
           orders={orders}
@@ -82,6 +59,12 @@ export default function Orders({ retailerId }: { retailerId: string }) {
           onConfirm={handleConfirm}
         />
       </div>
+
+      {isSubmitting && (
+        <div className="fixed inset-0 bg-white/50 flex items-center justify-center z-50">
+          <p className="font-bold text-green-700">Recalculating Footprint...</p>
+        </div>
+      )}
     </div>
   );
 }

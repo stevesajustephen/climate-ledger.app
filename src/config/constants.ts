@@ -8,16 +8,18 @@ export interface AwsConfig {
   BUCKET_NAME: string;
   API_BASE_URL: string;
   STAGE: string;
+  AUTHORITY: string;
 }
+
 export const AWS_CONFIG: AwsConfig = {
-  REGION: "eu-north-1",
-  USER_POOL_ID: "eu-north-1_gvANccqnL",
-  CLIENT_ID: "3q8ppl3tv93gkp4iuqi74sl7o0",
-  IDENTITY_POOL_ID: "eu-north-1:6bd38041-14eb-4d7d-97da-918fd8220876",
-  COGNITO_DOMAIN:
-    "https://climate-ledger-auth-unique.auth.eu-north-1.amazoncognito.com",
-  REDIRECT_URI: "http://localhost:5173/",
-  BUCKET_NAME: "evidence-bucket-798627561871",
-  API_BASE_URL: "https://p5lmub9sy5.execute-api.eu-north-1.amazonaws.com",
-  STAGE: "prod",
+  REGION: import.meta.env.VITE_AWS_REGION,
+  USER_POOL_ID: import.meta.env.VITE_USER_POOL_ID,
+  CLIENT_ID: import.meta.env.VITE_COGNITO_CLIENT_ID,
+  IDENTITY_POOL_ID: import.meta.env.VITE_IDENTITY_POOL_ID,
+  COGNITO_DOMAIN: import.meta.env.VITE_COGNITO_DOMAIN,
+  REDIRECT_URI: window.location.origin + "/",
+  BUCKET_NAME: import.meta.env.VITE_BUCKET_NAME,
+  API_BASE_URL: import.meta.env.VITE_API_BASE_URL,
+  STAGE: import.meta.env.VITE_STAGE,
+  AUTHORITY: import.meta.env.VITE_COGNITO_AUTHORITY,
 };
