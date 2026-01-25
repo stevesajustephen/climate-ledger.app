@@ -68,7 +68,7 @@ export default function BatchList({
             <th>Total Carbon (KG)</th>
             <th>Factory</th>
             <th>Total kWh</th>
-            <th>Total Units</th>
+            <th>Total Units(Remaining / Produced)</th>
             <th>Grid Factor</th>
             <th>Uploaded Doc</th>
             <th>Order Allocations</th>
@@ -83,7 +83,9 @@ export default function BatchList({
               <td>{batch.totalCarbonKg}</td>
               <td>{batch.factoryId}</td>
               <td>{batch.totalKwh}</td>
-              <td>{batch.totalUnits}</td>
+              <td>
+                {batch.remainingUnits} / {batch.totalUnits}
+              </td>
               <td>{batch.gridFactor}</td>
               <td>
                 <a target="_blank" href={batch.evidenceS3Url}>
