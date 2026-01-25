@@ -9,14 +9,12 @@ export default function Orders({ retailerId }: { retailerId: string }) {
   const auth = useAuth();
   const [refreshKey, setRefreshKey] = useState(0);
 
-  // Hook 1: Fetching & Data Logic
   const { orders, loading, stats } = useRetailerOrders(
     auth.user?.id_token,
     retailerId,
     refreshKey,
   );
 
-  // Hook 2: Action Logic
   const { confirm, isSubmitting } = useConfirmOrder(
     auth.user?.id_token,
     retailerId,

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState } from "react";
 import { createReport, allocateOrder } from "../api/partner.api";
+import { toast } from "react-toastify";
 
 export function useReportActions(
   idToken: string | undefined,
@@ -11,31 +12,53 @@ export function useReportActions(
     show: false,
     batchId: "",
   });
-
   const handleReportSubmit = async (data: any) => {
     if (!idToken) return;
+
+    const toastId = toast.loading("Saving batch details...");
     try {
       await createReport(data, idToken);
-      alert("Batch added successfully");
+      toast.update(toastId, {
+        render: "Batch added successfully",
+        type: "success",
+        isLoading: false,
+        autoClose: 3000,
+      });
       setShowForm(false);
       onUpdate();
     } catch (err) {
-      console.log(err);
-
-      alert("Failed to submit batch");
+      console.error("Report Error:", err);
+      toast.update(toastId, {
+        render: "Failed to add batch. Please check your inputs.",
+        type: "error",
+        isLoading: false,
+        autoClose: 3000,
+      });
     }
   };
 
   const handleAllocationSubmit = async (data: any) => {
     if (!idToken) return;
+
+    const toastId = toast.loading("Allocating order...");
     try {
       await allocateOrder(data, idToken, showAllocateForm.batchId);
-      alert("Order added successfully");
+      toast.update(toastId, {
+        render: "Order allocated successfully",
+        type: "success",
+        isLoading: false,
+        autoClose: 3000,
+      });
       setShowAllocateForm({ show: false, batchId: "" });
       onUpdate();
     } catch (err) {
-      console.log(err);
-      alert("Failed to submit allocation");
+      console.error("Allocation Error:", err);
+      toast.update(toastId, {
+        render: "Failed to allocate order. Please try again.",
+        type: "error",
+        isLoading: false,
+        autoClose: 3000,
+      });
     }
   };
 
