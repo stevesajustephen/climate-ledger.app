@@ -103,7 +103,7 @@ export default function Emissions({ retailerId }: EmissionsProps) {
                 border: "none",
                 boxShadow: "0 4px 12px rgba(0,0,0,0.1)",
               }}
-              formatter={(value: number | string | any) => {
+              formatter={(value: number | string | unknown) => {
                 const numValue = Number(value);
                 return [`${numValue.toFixed(2)} kg`, ""];
               }}
